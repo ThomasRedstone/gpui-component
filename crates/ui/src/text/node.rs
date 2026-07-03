@@ -834,7 +834,7 @@ impl Paragraph {
                     );
                 }
                 child_nodes.push(
-                    img(image.url.clone())
+                    img(super::utils::image_source(&image.url))
                         .id(ix)
                         .object_fit(ObjectFit::Contain)
                         .max_w(relative(1.))

@@ -1,3 +1,17 @@
+use gpui::{ImageSource, SharedUri};
+
+/// Image source for a markdown image URL: URLs without a scheme are local
+/// file paths and load from disk; anything with a scheme keeps going
+/// through the HTTP client as before.
+pub(super) fn image_source(url: &SharedUri) -> ImageSource {
+    let s: &str = url.as_ref();
+    if s.contains("://") {
+        url.clone().into()
+    } else {
+        std::path::PathBuf::from(s).into()
+    }
+}
+
 const NUMBERED_PREFIXES_1: &str = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const NUMBERED_PREFIXES_2: &str = "abcdefghijklmnopqrstuvwxyz";
 

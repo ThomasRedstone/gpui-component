@@ -114,7 +114,7 @@ impl InlineFlow {
         title: &str,
         size: Size<Pixels>,
     ) -> AnyElement {
-        img(url.clone())
+        img(super::utils::image_source(url))
             .id(ix)
             .object_fit(ObjectFit::Contain)
             .max_w(relative(1.))
@@ -555,7 +555,7 @@ fn intrinsic_image_size(
     window: &mut Window,
     cx: &mut App,
 ) -> Option<Size<Pixels>> {
-    let mut element = img(url.clone())
+    let mut element = img(super::utils::image_source(url))
         .id(ix)
         .object_fit(ObjectFit::Contain)
         .max_w(relative(1.))
